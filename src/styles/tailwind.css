@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --color-background: #F8FAFC; /* gray-50 */
+    --color-foreground: #0F172A; /* slate-900 */
+    --color-border: #E2E8F0; /* slate-200 */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #2563EB; /* blue-600 */
+    
+    /* Card & Surface Colors */
+    --color-card: #FFFFFF; /* white */
+    --color-card-foreground: #0F172A; /* slate-900 */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #0F172A; /* slate-900 */
+    
+    /* Muted Colors */
+    --color-muted: #F1F5F9; /* slate-100 */
+    --color-muted-foreground: #64748B; /* slate-500 */
+    
+    /* Brand Primary Colors */
+    --color-primary: #2563EB; /* blue-600 */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Brand Secondary Colors */
+    --color-secondary: #1E293B; /* slate-800 */
+    --color-secondary-foreground: #F8FAFC; /* slate-50 */
+    
+    /* Accent Colors */
+    --color-accent: #10B981; /* emerald-500 */
+    --color-accent-foreground: #FFFFFF; /* white */
+    
+    /* Success Colors */
+    --color-success: #059669; /* emerald-600 */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    /* Warning Colors */
+    --color-warning: #D97706; /* amber-600 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    
+    /* Error/Destructive Colors */
+    --color-error: #DC2626; /* red-600 */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #DC2626; /* red-600 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Brand Specific Colors */
+    --color-brand-cyan: #00F5FF; /* electric-cyan */
+    --color-brand-magenta: #FF00F5; /* neon-magenta */
+    --color-brand-amber: #FFB000; /* warm-amber */
+    --color-brand-dark: #0A0A0A; /* pure-dark */
+    --color-brand-charcoal: #1A1A1A; /* deep-charcoal */
+    --color-brand-gray: #A0A0A0; /* medium-gray */
+    
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark Mode Overrides */
+    --color-background: #0A0A0A; /* pure-dark */
+    --color-foreground: #FFFFFF; /* white */
+    --color-border: #1A1A1A; /* deep-charcoal */
+    --color-input: #1A1A1A; /* deep-charcoal */
+    --color-ring: #00F5FF; /* electric-cyan */
+    
+    --color-card: #1A1A1A; /* deep-charcoal */
+    --color-card-foreground: #FFFFFF; /* white */
+    --color-popover: #1A1A1A; /* deep-charcoal */
+    --color-popover-foreground: #FFFFFF; /* white */
+    
+    --color-muted: #1A1A1A; /* deep-charcoal */
+    --color-muted-foreground: #A0A0A0; /* medium-gray */
+    
+    --color-primary: #00F5FF; /* electric-cyan */
+    --color-primary-foreground: #0A0A0A; /* pure-dark */
+    
+    --color-secondary: #1A1A1A; /* deep-charcoal */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    --color-accent: #10B981; /* emerald-500 */
+    --color-accent-foreground: #FFFFFF; /* white */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Neural Network Animation */
+  .neural-network-bg {
+    background: radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 245, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+  }
+
+  .pulse-node {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .pulse-node-delayed {
+    animation: pulse-glow 2s ease-in-out infinite 0.8s;
+  }
+
+  .pulse-node-delayed-2 {
+    animation: pulse-glow 2s ease-in-out infinite 1.6s;
+  }
+
+  /* Holographic Effects */
+  .holographic-card {
+    backdrop-filter: blur(10px);
+    background: linear-gradient(45deg, 
+      rgba(0, 245, 255, 0.1), 
+      rgba(255, 0, 245, 0.1), 
+      rgba(245, 255, 0, 0.1)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Achievement Glow */
+  .achievement-glow {
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+    animation: achievement-pulse 1s ease-in-out;
+  }
+
+  /* Hover Magnetism */
+  .hover-lift {
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* CTA Pulse Animation */
+  .cta-pulse {
+    animation: cta-pulse 3s ease-in-out infinite;
+  }
+
+  /* Data Stream Text */
+  .data-stream-text {
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    background-size: 200% 100%;
+    animation: data-stream 2s linear infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* Quantum Button Effect */
+  .quantum-button {
+    perspective: 1000px;
+    transition: transform 0.3s ease-out;
+  }
+
+  .quantum-button:hover {
+    transform: rotateX(5deg) rotateY(5deg);
+  }
+}
+
+@layer utilities {
+  /* Custom Animations */
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.4;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes achievement-pulse {
+    0% {
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(0, 245, 255, 0.8);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+    }
+  }
+
+  @keyframes cta-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes data-stream {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Brand Color Utilities */
+  .text-brand-cyan {
+    color: var(--color-brand-cyan);
+  }
+
+  .text-brand-magenta {
+    color: var(--color-brand-magenta);
+  }
+
+  .text-brand-amber {
+    color: var(--color-brand-amber);
+  }
+
+  .bg-brand-cyan {
+    background-color: var(--color-brand-cyan);
+  }
+
+  .bg-brand-magenta {
+    background-color: var(--color-brand-magenta);
+  }
+
+  .bg-brand-amber {
+    background-color: var(--color-brand-amber);
+  }
+
+  .bg-brand-dark {
+    background-color: var(--color-brand-dark);
+  }
+
+  .bg-brand-charcoal {
+    background-color: var(--color-brand-charcoal);
+  }
+
+  .border-brand-cyan {
+    border-color: var(--color-brand-cyan);
+  }
+
+  /* Spacing System */
+  .space-brand {
+    margin: 0.5rem; /* 8px */
+  }
+
+  .space-brand-lg {
+    margin: 0.75rem; /* 12px */
+  }
+
+  .space-brand-xl {
+    margin: 1.25rem; /* 20px */
+  }
+
+  .space-brand-2xl {
+    margin: 2rem; /* 32px */
+  }
+
+  .space-brand-3xl {
+    margin: 3.25rem; /* 52px */
+  }
+}
